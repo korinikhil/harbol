@@ -169,15 +169,15 @@ In headless Chrome against a local production build:
   a desktop browser on the preview or in Lighthouse against a local build,
   and its cause has not been found.
 - **Not checked on the preview:** the link preview in a checker, the limit of
-  five enquiries, the form with JavaScript off, and whether the test enquiry
-  reached the inbox.
+  five enquiries, and the form with JavaScript off.
 - **Not checked by hand:** Firefox, Safari, Safari on an iPhone, touch on a
   real phone, 200 percent browser zoom, and a read-through with a screen
   reader.
 - **`.env.example` is not in the repository yet.**
-- **Email delivery is untested.** `lib/sendEnquiry.ts` is written against
-  Resend's documented API and has not been run with a live key. Without the
-  three email variables an enquiry is checked and confirmed but sent nowhere.
+- **Email delivery uses Resend's test sender.** A test enquiry sent from the
+  preview on 26 December reached the inbox. With the test sender, mail only
+  goes to the address that owns the Resend account, so a real inbox needs a
+  verified domain.
 - **The hosted rate limit store is untested.** The Upstash path in
   `lib/spam.ts` has not been run against a live database. Without it the
   attempt limit, the enquiry limit and the single-use timestamp are all held
