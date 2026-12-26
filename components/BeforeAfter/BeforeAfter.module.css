@@ -56,7 +56,10 @@
 .after {
   position: absolute;
   inset: 0;
-  clip-path: inset(0 calc(100% - var(--reveal)) 0 0);
+  /* Never clipped away completely: a browser does not lazy-load an image it
+     cannot see at all, so the after image would only start downloading once
+     the reveal had begun. The last pixel sits under the divider line. */
+  clip-path: inset(0 min(100% - var(--reveal), 100% - 1px) 0 0);
 }
 
 .divider {

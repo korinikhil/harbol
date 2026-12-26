@@ -3,6 +3,11 @@ import { enquiry } from "./content";
 
 const { messages } = enquiry;
 
+// zod normally compiles validators with `new Function`. The site's
+// Content-Security-Policy forbids that, and even the attempt is reported as a
+// violation in the browser, so the compiler is switched off.
+z.config({ jitless: true });
+
 export const ENQUIRY_FORM_ID = "enquiry-form";
 export const HONEYPOT_FIELD = "reference";
 export const STAMP_FIELD = "startedAt";
