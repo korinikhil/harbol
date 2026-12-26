@@ -1,0 +1,39 @@
+.page {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+  padding-block: var(--space-8) var(--space-section);
+}
+
+.page h1 {
+  font-size: var(--text-h2);
+}
+
+.tableScroller {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  border-bottom: var(--rule);
+  vertical-align: top;
+}
+
+.table thead th {
+  color: var(--color-slate);
+  font-weight: 600;
+}
+
+.table tbody th {
+  font-weight: 600;
+}

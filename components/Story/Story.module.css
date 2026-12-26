@@ -1,0 +1,25 @@
+.story {
+  display: grid;
+  gap: var(--space-5) var(--column-gap);
+  padding-block: var(--space-section);
+}
+
+.text {
+  display: grid;
+  gap: var(--space-4);
+  font-size: var(--text-lead);
+}
+
+@media (min-width: 64rem) {
+  .story {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .heading {
+    grid-column: 1 / span 5;
+  }
+
+  .text {
+    grid-column: 7 / span 6;
+  }
+}

@@ -1,0 +1,163 @@
+@property --reveal {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+.section {
+  --focus-ring: var(--color-sailcloth);
+  --frame-aspect: 10 / 11;
+  --frame-width: calc(
+    min(100vw, var(--content-max) + 2 * var(--gutter)) - 2 * var(--gutter)
+  );
+  --frame-max-height: calc(var(--frame-width) * 1.25);
+
+  background: var(--color-ink);
+  color: var(--color-sailcloth);
+}
+
+@media (min-width: 40rem), (orientation: landscape) {
+  .section {
+    --frame-aspect: 16 / 10;
+    --frame-max-height: calc(var(--frame-width) * 0.625);
+  }
+}
+
+@media (min-width: 40rem) and (orientation: portrait) {
+  .section {
+    --frame-max-height: calc(var(--frame-width) * 0.9);
+  }
+}
+
+.sticky {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-block: var(--space-section);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: var(--frame-aspect);
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.after {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--reveal)) 0 0);
+}
+
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--reveal);
+  width: 2px;
+  margin-left: -1px;
+  background: var(--color-sailcloth);
+}
+
+.label {
+  position: absolute;
+  top: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-sailcloth);
+  color: var(--color-teak);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.beforeLabel {
+  right: var(--space-3);
+}
+
+.afterLabel {
+  left: var(--space-3);
+}
+
+.control {
+  display: grid;
+  width: min(100%, 30rem);
+}
+
+.slider {
+  width: 100%;
+  min-height: var(--touch-target);
+  margin: 0;
+  accent-color: var(--color-sailcloth);
+}
+
+@keyframes reveal {
+  from {
+    --reveal: 0%;
+  }
+  to {
+    --reveal: 100%;
+  }
+}
+
+/* While pinned, the heading, frame and slider fill one screen and the frame
+   takes whatever height is left, so nothing is left empty. Screens too short
+   for that keep the still version. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
+  .scrollLinked {
+    min-height: 200svh;
+  }
+
+  .scrollLinked .sticky {
+    position: sticky;
+    top: 0;
+    justify-content: center;
+    height: 100svh;
+    padding-block: var(--space-5);
+  }
+
+  .scrollLinked .frame {
+    flex: 0 1 var(--frame-max-height);
+    min-height: 10rem;
+    aspect-ratio: auto;
+  }
+
+  @supports (animation-timeline: view()) {
+    .track {
+      min-height: 200svh;
+      view-timeline: --refit block;
+      view-timeline-inset: 0;
+    }
+
+    .sticky {
+      position: sticky;
+      top: 0;
+      justify-content: center;
+      height: 100svh;
+      padding-block: var(--space-5);
+    }
+
+    .frame {
+      flex: 0 1 var(--frame-max-height);
+      min-height: 10rem;
+      aspect-ratio: auto;
+      animation: reveal linear both;
+      animation-timeline: --refit;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .manual .frame {
+      animation: none;
+    }
+  }
+}
